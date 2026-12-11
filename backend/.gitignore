@@ -1,0 +1,8 @@
+node_modules
+src/generated/prisma
+to-do.md
+.DS_Store
+/plans
+/dist
+.env
+.code-review-graph

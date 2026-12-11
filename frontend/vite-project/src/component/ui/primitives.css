@@ -1,0 +1,13 @@
+.studio-card { border: 1px solid var(--border-1); background: var(--surface-1); border-radius: 1.25rem; }
+.studio-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: .5rem 1rem; border: 1px solid var(--control-border); border-radius: var(--radius-md); background: transparent; color: var(--text-1); font-size: .875rem; cursor: pointer; }
+.studio-button:hover { background: var(--surface-2); }
+.studio-button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.studio-button-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.studio-button-primary:hover { background: var(--brand-hover); }
+.studio-alert-overlay { position: fixed; inset: 0; z-index: 70; background: var(--overlay); }
+.studio-alert-content { position: fixed; z-index: 71; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.5rem; border: 1px solid var(--border-1); border-radius: 1.25rem; background: var(--surface-1); color: var(--text-1); }
+.studio-alert-title { font: 650 var(--type-heading)/1.2 var(--font-ui); letter-spacing: var(--tracking-heading); line-height: 1.2; }
+.studio-alert-description { margin-top: .75rem; font-size: .9rem; color: var(--text-2); line-height: 1.6; }
+.studio-button:disabled { cursor: not-allowed; opacity: .6; }
+.studio-button-danger { color: var(--danger); border-color: var(--danger); }
+.studio-button-danger:hover:not(:disabled) { background: var(--danger-soft); }

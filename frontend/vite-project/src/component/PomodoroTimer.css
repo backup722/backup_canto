@@ -1,0 +1,60 @@
+.tempo-chip { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--border-control); border-radius: var(--radius-md); background: transparent; color: var(--text-primary); font: inherit; font-size: var(--type-label); cursor: pointer; }
+.tempo-chip-clock { font-variant-numeric: tabular-nums; }
+.tempo-chip-label { font-size: var(--type-label); }
+.tempo-indicator { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.tempo-indicator.is-running { background: var(--accent); }
+.tempo-chip-rest .tempo-indicator { background: var(--success); }
+.tempo-dialog { color: var(--text-primary); background: var(--bg-surface); padding: 0; width: min(800px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: auto; }
+.tempo-dialog::backdrop { background: var(--overlay);  }
+.tempo-room { position: relative; isolation: isolate; overflow: hidden; border-radius: inherit; }
+.tempo-background { display: block; width: 100%; height: clamp(44px, 10vh, 96px); object-fit: cover; border-bottom: 1px solid var(--border-subtle); }
+.tempo-content { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-8); padding: var(--space-8); }
+.tempo-dialog p, .tempo-dialog h2 { margin: 0; }
+.tempo-clock-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.tempo-ring { position: relative; width: 230px; height: 230px; margin-top: var(--space-4); display: grid; place-items: center; }
+.tempo-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.tempo-track { stroke: var(--border-strong); }
+.tempo-clock-face { position: relative; }
+.tempo-dialog .tempo-time { font-family: var(--font-ui); font-size: clamp(3rem, 11vw, 3.75rem); line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.04em; margin-bottom: var(--space-2); }
+.tempo-dialog button { font: inherit; font-size: var(--type-label); line-height: 1.3; min-height: var(--control-height); padding: var(--space-2) var(--space-3); color: inherit; background: transparent; border: 1px solid currentColor; border-radius: var(--radius-md); cursor: pointer; }
+.tempo-dialog button:hover { background: var(--bg-raised); }
+.tempo-chip:focus-visible { outline: 3px solid var(--brand-ring) !important; outline-offset: 4px; }
+.tempo-dialog button:focus-visible, .tempo-dialog input:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 4px; }
+.tempo-actions, .tempo-modes, .tempo-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-4); }
+.tempo-dialog .tempo-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: var(--type-label); padding-inline: var(--space-5); }
+.tempo-dialog .tempo-primary:hover { background: var(--accent-hover); }
+.tempo-dialog .tempo-modes { gap: var(--space-2); }
+.tempo-dialog .tempo-modes button { padding-inline: var(--space-2); min-height: var(--control-height); font-size: var(--type-label); }
+.tempo-modes button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg-surface); border-color: var(--text-primary); }
+.tempo-dialog .tempo-mode-hint { font-size: var(--type-label); margin-top: var(--space-3); }
+.tempo-heading-row { display: flex; align-items: flex-start; gap: var(--space-3); justify-content: space-between; }
+.tempo-dialog h2 { font: 650 var(--type-heading)/1.1 var(--font-ui); letter-spacing: var(--tracking-heading); max-width: 200px; }
+.tempo-dialog .tempo-close { padding: var(--space-2) var(--space-2); font-size: var(--type-label); }
+.tempo-dialog .tempo-description { font-size: var(--type-label); line-height: 1.6; margin-top: var(--space-3); }
+.tempo-dialog .tempo-notice { font-size: var(--type-label); line-height: 1.5; margin-top: var(--space-3); }
+.tempo-notice:empty { display: none; }
+.tempo-dialog .tempo-next { margin-top: var(--space-2); }
+.tempo-duration-settings { padding: 0; margin: 24px 0 0; border: 0; min-width: 0; }
+.tempo-duration-settings legend { font-size: var(--type-label); }
+.tempo-duration-settings:disabled { opacity: .6; }
+.tempo-duration-settings:disabled button, .tempo-duration-settings:disabled input { cursor: not-allowed; }
+.tempo-presets { justify-content: flex-start; margin-top: var(--space-3); }
+.tempo-minutes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+.tempo-minutes label { display: block; min-width: 0; font-size: var(--type-label); }
+.tempo-minutes label span { display: block; margin-bottom: 7px; }
+.tempo-minutes input { width: 100%; min-width: 0; box-sizing: border-box; color: inherit; background: var(--bg-raised); border: 1px solid currentColor; border-radius: var(--radius-md); padding: var(--space-2); font: inherit; font-size: 16px; }
+.tempo-dialog .tempo-setting-hint { font-size: var(--type-label); line-height: 1.6; margin-top: var(--space-3); }
+.tempo-ambients { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.tempo-dialog .tempo-ambients button { width: 42px; height: 42px; min-height: 42px; border: 2px solid transparent; padding: 0; overflow: hidden; }
+.tempo-ambients img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tempo-dialog .tempo-ambients button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px currentColor; }
+@media (max-width: 640px) { .tempo-content { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-4); } .tempo-dialog { border-radius: var(--radius-lg); } .tempo-settings { border-top: 1px solid var(--border-subtle); padding-top: var(--space-6); } .tempo-heading-row { align-items: center; } .tempo-dialog h2 { max-width: none; font-size: var(--type-heading); } .tempo-chip-label { display: none; } }
+@media (forced-colors: active) { .tempo-background { display: none; } .tempo-ring circle { stroke: CanvasText; } .tempo-dialog .tempo-primary, .tempo-modes button[aria-pressed="true"] { border: 2px solid Highlight; } }
+
+@media (forced-colors: active) { .tempo-dialog button:focus-visible, .tempo-dialog input:focus-visible, .tempo-chip:focus-visible { outline-color: Highlight !important; } }
+
+.tempo-sound { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-5); font-size: var(--type-label); line-height: 1.5; cursor: pointer; }
+.tempo-sound input { accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+
+.tempo-clock-panel .tempo-state { font-size: var(--type-label); }
+.tempo-settings .tempo-modes { justify-content: flex-start; }

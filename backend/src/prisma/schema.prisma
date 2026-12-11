@@ -1,0 +1,311 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id                       String    @id @default(cuid())
+  name                     String
+  email                    String    @unique
+  passwordHash             String?
+  avatar                   String?
+  isEmailVerified          Boolean   @default(false)
+  passwordResetToken       String?
+  passwordResetExpires     DateTime?
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  userPlaylists UserPlaylist[]
+  userVideos    UserVideo[]
+  refreshTokens refreshToken[]
+  authIdentities AuthIdentity[]
+  standaloneVideoRuns StandaloneVideoRun[]
+
+  @@map("users")
+}
+
+model refreshToken {
+  id            String   @id @default(cuid())
+  userId        String
+  token         String   @unique
+  revoked       Boolean  @default(false)
+  previousToken String?
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Video {
+  id             String   @id @default(cuid())
+  youtubeVideoId String   @unique
+  channelTitle   String?
+  title          String
+  url            String
+  thumbnail      String?
+  duration       Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  metadataObservedAt DateTime? @db.Timestamptz(3)
+
+  playlistVideos     PlaylistVideo[]
+  userVideos         UserVideo[]
+  userPlaylistVideos UserPlaylistVideo[]
+
+  @@map("videos")
+}
+
+model Playlist {
+  id                String   @id @default(cuid())
+  youtubePlaylistId String   @unique
+  title             String
+  thumbnail         String?
+  totalDuration     Int      @default(0)
+  videoCount        Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  lastSyncedAt      DateTime?
+  syncFence         BigInt    @default(0)
+
+  playlistVideos PlaylistVideo[]
+  userPlaylists  UserPlaylist[]
+
+  @@map("playlists")
+}
+
+
+model PlaylistVideo {
+  id         String @id @default(cuid())
+  playlistId String
+  videoId    String
+  orderIndex Int
+
+  playlist Playlist @relation(fields: [playlistId], references: [id])
+  video    Video    @relation(fields: [videoId], references: [id])
+
+  @@unique([playlistId, videoId])
+  @@index([playlistId, orderIndex])
+  @@map("playlist_videos")
+}
+
+model UserPlaylist {
+  id            String    @id @default(cuid())
+  userId        String
+  playlistId    String?
+  isDeleted     Boolean   @default(false)
+  deletedAt     DateTime?
+  totalDuration Int       @default(0)
+  videoCount    Int       @default(0)
+  watchedCount  Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user     User                @relation(fields: [userId], references: [id])
+  playlist Playlist?           @relation(fields: [playlistId], references: [id])
+  videos   UserPlaylistVideo[]
+
+  syncRuns PlaylistSyncRun[]
+
+  @@unique([userId, playlistId])
+  @@index([userId])
+  @@map("user_playlists")
+}
+
+model PlaylistSyncRun {
+  id             String    @id @db.Uuid
+  userPlaylistId String
+  state          String    @default("queued")
+  attempt        Int       @default(0)
+  dispatchAfter  DateTime  @default(now()) @db.Timestamptz(6)
+  claimExpiresAt DateTime? @db.Timestamptz(6)
+  notBefore      DateTime  @default(now()) @db.Timestamptz(6)
+  retryCount     Int       @default(0)
+  interruptions  Int       @default(0)
+  restartCount   Int       @default(0)
+  scanStartedAt  DateTime? @db.Timestamptz(6)
+
+  userPlaylist UserPlaylist       @relation(fields: [userPlaylistId], references: [id], onDelete: Cascade)
+  pages        PlaylistSyncPage[]
+
+  @@index([userPlaylistId])
+  @@map("playlist_sync_runs")
+}
+
+model PlaylistSyncPage {
+  runId     String  @db.Uuid
+  index     Int
+  items     Json
+  nextToken String?
+  videos    Json?
+
+  run PlaylistSyncRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, index])
+  @@map("playlist_sync_pages")
+}
+
+
+model UserVideo {
+  id          String    @id @default(cuid())
+  userId      String
+  videoId     String
+  isCompleted Boolean   @default(false)
+  isDeleted   Boolean   @default(false)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id])
+  video Video @relation(fields: [videoId], references: [id])
+  note  Note?
+  clips VideoClip[]
+  clipMutations VideoClipMutation[]
+
+  @@unique([userId, videoId])
+  @@index([userId])
+  @@map("user_videos")
+}
+
+model UserPlaylistVideo {
+  id             String    @id @default(cuid())
+  userPlaylistId String
+  videoId        String
+  isUnavailable  Boolean   @default(false)
+  orderIndex     Int?
+  isCompleted    Boolean   @default(false)
+  isDeleted      Boolean   @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  playlist UserPlaylist @relation(fields: [userPlaylistId], references: [id], onDelete: Cascade)
+  video    Video        @relation(fields: [videoId], references: [id])
+  note     Note?
+  clips VideoClip[]
+  clipMutations VideoClipMutation[]
+
+  @@unique([userPlaylistId, videoId])
+  @@index([userPlaylistId])
+  @@map("user_playlist_videos")
+}
+
+
+model VideoClip {
+  id                  String   @id @default(cuid())
+  userPlaylistVideoId String?
+  userVideoId         String?
+  title               String   @db.VarChar(120)
+  startMs             BigInt
+  endMs               BigInt
+  revision            Int      @default(1)
+  createdAt           DateTime @default(now()) @db.Timestamptz(3)
+
+  userPlaylistVideo UserPlaylistVideo? @relation(fields: [userPlaylistVideoId], references: [id], onDelete: Cascade)
+  userVideo         UserVideo?         @relation(fields: [userVideoId], references: [id], onDelete: Cascade)
+
+  @@index([userPlaylistVideoId, startMs, id])
+  @@index([userVideoId, startMs, id])
+  @@map("video_clips")
+}
+
+model VideoClipMutation {
+  id                  String   @id @default(cuid())
+  userPlaylistVideoId String?
+  userVideoId         String?
+  operationId         String   @db.Uuid
+  requestHash         String   @db.Char(64)
+  result              Json     @db.JsonB
+  expiresAt           DateTime @db.Timestamptz(3)
+
+  userPlaylistVideo UserPlaylistVideo? @relation(fields: [userPlaylistVideoId], references: [id], onDelete: Cascade)
+  userVideo         UserVideo?         @relation(fields: [userVideoId], references: [id], onDelete: Cascade)
+
+  @@unique([userPlaylistVideoId, operationId], map: "video_clip_mutations_playlist_operation_key")
+  @@unique([userVideoId, operationId], map: "video_clip_mutations_video_operation_key")
+  @@index([expiresAt])
+  @@map("video_clip_mutations")
+}
+
+model Note {
+  id            String   @id @default(cuid())
+  content       Json     @db.JsonB
+  wordCount     Int
+  formatVersion Int      @default(1)
+  revision      Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  userVideoId         String? @unique
+  userPlaylistVideoId String? @unique
+
+  userVideo         UserVideo?         @relation(fields: [userVideoId], references: [id], onDelete: Cascade)
+  userPlaylistVideo UserPlaylistVideo? @relation(fields: [userPlaylistVideoId], references: [id], onDelete: Cascade)
+
+  @@map("notes")
+}
+
+model AuthIdentity {
+  id        String   @id @default(cuid())
+  issuer    String
+  subject   String
+  userId    String
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([issuer, subject])
+  @@index([userId])
+  @@map("auth_identities")
+}
+
+model AuthLifecycleEvent {
+  issuer      String
+  eventId     String
+  payloadHash String
+  subject     String
+  eventType   String
+  receivedAt  DateTime @default(now())
+
+  @@id([issuer, eventId])
+  @@map("auth_lifecycle_events")
+}
+
+model AuthIdentityTombstone {
+  issuer        String
+  subject       String
+  sourceEventId String
+  deletedAt     DateTime @default(now())
+
+  @@id([issuer, subject])
+  @@map("auth_identity_tombstones")
+}
+
+model StandaloneVideoRun {
+  id             String    @id @db.Uuid
+  userId         String
+  youtubeVideoId String
+  state          String    @default("queued")
+  attempt        Int       @default(0)
+  retryCount     Int       @default(0)
+  interruptions  Int       @default(0)
+  notBefore      DateTime  @default(now()) @db.Timestamptz(6)
+  dispatchAfter  DateTime  @default(now()) @db.Timestamptz(6)
+  claimExpiresAt DateTime? @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("standalone_video_runs")
+}

@@ -1,0 +1,18 @@
+:root { --motion-out: cubic-bezier(.23, 1, .32, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.intro-page, .studio-shell[data-tactile-controls]) :where(button:not(.lty-playbtn), .intro-action, .intro-signin) {
+    transition: transform 160ms var(--motion-out), background-color 160ms var(--motion-out), border-color 160ms var(--motion-out), color 160ms var(--motion-out);
+  }
+  :is(.intro-page, .studio-shell[data-tactile-controls]) :where(button:not(:disabled, .lty-playbtn), .intro-action, .intro-signin):active {
+    transform: scale(.97);
+  }
+  @media (hover: hover) {
+    :is(.intro-page, .studio-shell[data-tactile-controls]) :where(button:not(.lty-playbtn), .intro-action) .icon {
+      transition: transform 160ms var(--motion-out);
+    }
+    :is(.intro-page, .studio-shell[data-tactile-controls]) :where(button:not(:disabled, .lty-playbtn), .intro-action):hover .icon {
+      transform: translateY(-1px);
+    }
+  }
+}

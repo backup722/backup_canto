@@ -1,0 +1,46 @@
+{
+  "name": "canto-backend",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "NODE_ENV=test CLERK_TELEMETRY_DISABLED=1 node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "worker:playlist-sync": "node dist/playlist-sync-worker.js",
+    "dev:playlist-sync-worker": "tsx src/playlist-sync-worker.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@clerk/express": "2.1.82",
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/exporter-trace-otlp-proto": "0.220.0",
+    "@opentelemetry/resources": "2.12.0",
+    "@opentelemetry/sdk-trace": "2.12.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bullmq": "6.7.8",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "googleapis": "^170.0.0",
+    "ioredis": "^6.0.0",
+    "node-cron": "^4.2.1",
+    "pg": "^8.18.0",
+    "pino": "10.4.0",
+    "rate-limiter-flexible": "^11.2.0",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.3",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "prisma": "^7.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2"
+  },
+  "type": "module"
+}

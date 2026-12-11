@@ -1,0 +1,43 @@
+@import "tailwindcss/utilities" source(none);
+@reference "../index.css";
+@source "../../node_modules/@blocknote/shadcn";
+
+.note-dialog .bn-root {
+  --background: var(--surface-1); --foreground: var(--text-1);
+  --popover: var(--surface-1); --popover-foreground: var(--text-1);
+  --primary: var(--brand); --primary-foreground: var(--on-brand);
+  --secondary: var(--surface-2); --secondary-foreground: var(--text-1);
+  --muted: var(--surface-2); --muted-foreground: var(--text-3);
+  --accent: var(--surface-2); --accent-foreground: var(--text-1);
+  --destructive: var(--danger); --border: var(--border-1); --input: var(--control-border); --ring: var(--brand-ring);
+  --bn-font-family: var(--app-font-sans);
+  --bn-colors-editor-text: var(--text-1); --bn-colors-editor-background: var(--surface-1);
+  --bn-colors-menu-text: var(--text-1); --bn-colors-menu-background: var(--surface-1);
+  --bn-colors-tooltip-text: var(--text-1); --bn-colors-tooltip-background: var(--surface-2);
+  --bn-colors-hovered-text: var(--text-1); --bn-colors-hovered-background: var(--surface-2);
+  --bn-colors-selected-text: var(--on-brand); --bn-colors-selected-background: var(--brand);
+  --bn-colors-disabled-text: var(--text-3); --bn-colors-disabled-background: var(--surface-2);
+  --bn-colors-border: var(--border-1); --bn-colors-side-menu: var(--text-2); --bn-colors-shadow: var(--overlay);
+}
+.note-dialog .note-close { min-width: 40px; padding: 0; }
+.note-block-editor { min-height: 18rem; }
+.note-dialog .bn-editor { padding: var(--space-6) var(--space-10) var(--space-12); min-height: 16rem; font-size: var(--type-body); }
+.note-format-controls { min-width: 0; margin: 0; padding: 0; border: 0; position: sticky; top: 0; z-index: 5; background: var(--surface-1); }
+.note-format-controls .bn-toolbar { width: 100%; border: 0; border-bottom: 1px solid var(--border-1); border-radius: 0; box-shadow: none; flex-wrap: wrap; padding: 8px; gap: 4px; }
+.note-dialog .bn-toolbar button, .note-dialog .bn-toolbar [role="combobox"] { min-height: 44px; min-width: 44px; }
+.note-dialog .bn-toolbar svg { width: 18px; height: 18px; }
+.note-dialog .bn-editor a { color: var(--brand); text-decoration: underline; }
+.note-dialog .bn-editor [data-content-type="codeBlock"] { background: var(--surface-2); color: var(--text-1); border: 1px solid var(--border-1); }
+.note-dialog .bn-editor [data-content-type="quote"] { border-color: var(--brand); }
+#note-editor-portals { position: relative; z-index: 30; }
+#note-editor-portals .bn-suggestion-menu, #note-editor-portals [role="menu"], #note-editor-portals [role="listbox"] { max-height: min(300px, 40dvh); overflow-y: auto; }
+#note-editor-portals .bn-root { font-family: var(--app-font-sans); color: var(--text-1); }
+@media (max-width: 480px) {
+  .note-dialog .bn-editor { padding: var(--space-4) var(--space-6) var(--space-10); }
+  .note-format-controls .bn-toolbar { gap: var(--space-1); padding: var(--space-2); }
+}
+
+.note-link-form { display: flex; flex-direction: column; gap: 8px; width: min(310px, calc(100vw - 5rem)); }
+.note-link-form input { min-height: 44px; padding: 8px; background: var(--surface-1); color: var(--text-1); border: 1px solid var(--control-border); }
+
+.note-indent-group { display: inline-flex; flex: none; align-items: center; gap: var(--space-1); }

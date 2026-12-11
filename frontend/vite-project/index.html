@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e09a45'/%3E%3Cpath d='M38 32l28 18-28 18z' fill='white'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0d0e10" />
+    <meta
+      name="description"
+      content="Canto — track your YouTube learning playlists, watch progress, and notes."
+    />
+    <title>Canto — Track your YouTube learning</title>
+    <script>
+      (function () {
+        function migrateStorage(storage) {
+          var prefix = "glasstracker";
+          for (var i = storage.length - 1; i >= 0; i--) {
+            var key = storage.key(i);
+            if (!key || (!key.startsWith(prefix + "-") && !key.startsWith(prefix + ":"))) continue;
+            var next = "canto" + key.slice(prefix.length);
+            var value = storage.getItem(key);
+            if (value === null) continue;
+            if (storage.getItem(next) === null) storage.setItem(next, value);
+            storage.removeItem(key);
+          }
+        }
+        try { migrateStorage(localStorage); } catch (e) {}
+        try { migrateStorage(sessionStorage); } catch (e) {}
+        var stored = null;
+        try { stored = localStorage.getItem("canto-theme"); } catch (e) {}
+        // Resolve the same inputs as ThemeProvider before any CSS or app module can paint.
+        var preference = stored;
+        if (stored === "black" || stored === "neo-brutalist-dark") preference = "dark";
+        if (stored === "light-blue" || stored === "neo-brutalist-light") preference = "light";
+        if (preference !== stored) {
+          try { localStorage.setItem("canto-theme", preference); } catch (e) {}
+        }
+        var light = preference === "light" || (preference === "system" &&
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+        var theme = light ? "light" : "dark";
+        var canvas = light ? "#f8f7f4" : "#0d0e10";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+        document.documentElement.style.backgroundColor = canvas;
+        var chrome = document.querySelector('meta[name="theme-color"]');
+        if (chrome) chrome.setAttribute("content", canvas);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

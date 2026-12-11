@@ -1,0 +1,53 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/*.tsbuildinfo
+backend/src/generated/prisma/
+
+# Local configuration and machine files
+*.json
+!/backend/package.json
+!/backend/tsconfig.json
+!/frontend/vite-project/package.json
+!/frontend/vite-project/tsconfig.json
+# Ignore real dotenv files, variants, and common credential containers.
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+.envrc.*
+.direnv/
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+!/backend/.env.example
+!/frontend/vite-project/.env.example
+**/.DS_Store
+**/logs/
+**/*.log
+**/*.jsonl
+
+# Tests and verification artifacts
+**/tests/
+
+# Local planning, documentation archives, and agent artifacts
+/to-do.md
+/plans/
+/backend/plans/
+/.markdown-archive/
+/.code-review-graph/
+/.agent
+/.agents
+/.codex
+/.claude/
+/graphify-out/
+/verification/
+/docs/
